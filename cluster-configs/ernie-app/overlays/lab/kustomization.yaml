@@ -1,0 +1,10 @@
+resources:
+  - ../../base
+patches:
+  - target:
+      kind: ConfigMap
+      name: ex280-cm
+    patch: |-
+      - op: replace
+        path: /data/RESPONSE
+        value: "LAB clusteri islem basarili"

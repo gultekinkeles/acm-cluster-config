@@ -1,0 +1,14 @@
+apiVersion: policy.open-cluster-management.io/v1
+kind: PolicyGenerator
+metadata:
+  name: ernie-prod-policy
+policyDefaults:
+  namespace: policies
+  remediationAction: enforce
+  placement:
+    clusterSelectors:
+      env: "prod"
+policies:
+  - name: ernie-app-prod
+    manifests:
+      - path: ernie-app/overlays/prod

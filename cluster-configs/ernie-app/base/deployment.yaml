@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ernie
+  namespace: czech
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      deployment: ernie
+  template:
+    metadata:
+      labels:
+        deployment: ernie
+    spec:
+      containers:
+        - name: ernie
+          image: quay.io/redhattraining/hello-openshift@sha256:d6f185e4511b44c8ee8ad66ba683e3ed30164929c9be9788ec19a7be2d7cd97d
+          env:
+            - name: RESPONSE
+              valueFrom:
+                configMapKeyRef:
+                  name: ex280-cm
+                  key: RESPONSE

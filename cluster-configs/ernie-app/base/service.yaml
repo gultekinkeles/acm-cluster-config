@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: ernie
+  namespace: czech
+spec:
+  type: ClusterIP
+  selector:
+    deployment: ernie
+  ports:
+    - name: 8080-tcp
+      port: 8080
+    - name: 8888-tcp
+      port: 8888

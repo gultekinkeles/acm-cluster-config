@@ -1,0 +1,17 @@
+resources:
+  - ../../base
+patches:
+  - target:
+      kind: Deployment
+      name: ernie
+    patch: |-
+      - op: replace
+        path: /spec/replicas
+        value: 2
+  - target:
+      kind: ConfigMap
+      name: ex280-cm
+    patch: |-
+      - op: replace
+        path: /data/RESPONSE
+        value: "PROD clusteri islem basarili"

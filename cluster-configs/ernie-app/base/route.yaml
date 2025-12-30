@@ -1,0 +1,11 @@
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: ernie
+  namespace: czech
+spec:
+  to:
+    kind: Service
+    name: ernie
+  port:
+    targetPort: 8080-tcp

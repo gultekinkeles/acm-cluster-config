@@ -1,0 +1,7 @@
+resources:
+  - namespace.yaml
+  - deployment.yaml
+  - configmap.yaml
+  - service.yaml
+  - route.yaml
+  - secret.yaml

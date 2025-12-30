@@ -1,0 +1,14 @@
+apiVersion: policy.open-cluster-management.io/v1
+kind: PolicyGenerator
+metadata:
+  name: ernie-lab-policy
+policyDefaults:
+  namespace: policies
+  remediationAction: inform
+  placement:
+    clusterSelectors:
+      env: "lab"
+policies:
+  - name: ernie-app-lab
+    manifests:
+      - path: ernie-app/overlays/lab
